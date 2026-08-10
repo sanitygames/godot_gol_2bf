@@ -26,18 +26,6 @@ gradient = SubResource("Gradient_f8bsh")
 width = 2304
 height = 1296
 
-[sub_resource type="Environment" id="Environment_rgef4"]
-background_mode = 3
-tonemap_white = 16.0
-tonemap_agx_white = 5.75
-tonemap_agx_contrast = 2.0
-glow_enabled = true
-glow_intensity = 6.67
-glow_bloom = 0.45
-adjustment_brightness = 0.91
-adjustment_contrast = 1.25
-adjustment_saturation = 1.31
-
 [node name="GOL" type="TextureRect" unique_id=1903959148]
 modulate = Color(1.0495763, 1.0495763, 1.0495763, 1)
 custom_minimum_size = Vector2(1152, 648)
@@ -75,14 +63,3 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("GradientTexture2D_h40sm")
 expand_mode = 2
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1664592589]
-position = Vector2(111, 546)
-limit_left = 0
-limit_top = 0
-limit_right = 1152
-limit_bottom = 648
-position_smoothing_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1810741075]
-environment = SubResource("Environment_rgef4")
