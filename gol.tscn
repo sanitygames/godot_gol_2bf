@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bgavy77ywk4qx"]
+
+[ext_resource type="Script" uid="uid://b38v75nk7uq2k" path="res://gol.gd" id="1_rgef4"]
+[ext_resource type="Shader" uid="uid://tecsl4dlwhb0" path="res://gol.gdshader" id="2_f3vdg"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rgef4"]
+viewport_path = NodePath("VA")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h40sm"]
+shader = ExtResource("2_f3vdg")
+
+[sub_resource type="Gradient" id="Gradient_rgef4"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f3vdg"]
+gradient = SubResource("Gradient_rgef4")
+width = 2304
+height = 1296
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cyb4x"]
+shader = ExtResource("2_f3vdg")
+
+[sub_resource type="Gradient" id="Gradient_f8bsh"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h40sm"]
+gradient = SubResource("Gradient_f8bsh")
+width = 2304
+height = 1296
+
+[sub_resource type="Environment" id="Environment_rgef4"]
+background_mode = 3
+tonemap_white = 16.0
+tonemap_agx_white = 5.75
+tonemap_agx_contrast = 2.0
+glow_enabled = true
+glow_intensity = 6.67
+glow_bloom = 0.45
+adjustment_brightness = 0.91
+adjustment_contrast = 1.25
+adjustment_saturation = 1.31
+
+[node name="GOL" type="TextureRect" unique_id=1903959148]
+modulate = Color(1.0495763, 1.0495763, 1.0495763, 1)
+custom_minimum_size = Vector2(1152, 648)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_rgef4")
+expand_mode = 2
+script = ExtResource("1_rgef4")
+
+[node name="VA" type="SubViewport" parent="." unique_id=473434240]
+transparent_bg = true
+size = Vector2i(2304, 1296)
+render_target_update_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="VA" unique_id=1335283418]
+material = SubResource("ShaderMaterial_h40sm")
+custom_minimum_size = Vector2(2304, 1296)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_f3vdg")
+expand_mode = 2
+
+[node name="VB" type="SubViewport" parent="." unique_id=2090390748]
+transparent_bg = true
+size = Vector2i(2304, 1296)
+render_target_update_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="VB" unique_id=1229312131]
+material = SubResource("ShaderMaterial_cyb4x")
+custom_minimum_size = Vector2(2304, 1296)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_h40sm")
+expand_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1664592589]
+position = Vector2(111, 546)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+position_smoothing_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1810741075]
+environment = SubResource("Environment_rgef4")
