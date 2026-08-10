@@ -100,7 +100,7 @@ tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
 
-[node name="Button3" type="Button" parent="CanvasLayer/UI/Panel" unique_id=1731692388]
+[node name="EraserButton" type="Button" parent="CanvasLayer/UI/Panel" unique_id=1731692388]
 texture_filter = 1
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
@@ -113,8 +113,11 @@ custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "リセット"
 
+[connection signal="draw_finished" from="CanvasLayer/UI" to="." method="_on_ui_draw_finished"]
+[connection signal="draw_updated" from="CanvasLayer/UI" to="." method="_on_ui_draw_updated"]
 [connection signal="mw" from="CanvasLayer/UI" to="." method="_on_ui_mw"]
 [connection signal="toggled" from="CanvasLayer/UI/Panel/NearestButton" to="." method="_on_nearest_button_toggled"]
 [connection signal="toggled" from="CanvasLayer/UI/Panel/BlurButton" to="." method="_on_blur_button_toggled"]
 [connection signal="value_changed" from="CanvasLayer/UI/Panel/PanelContainer/HBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/UI/Panel/EraserButton" to="." method="_on_eraser_button_toggled"]
 [connection signal="pressed" from="CanvasLayer/UI/Panel/ResetButton" to="." method="_on_reset_button_pressed"]

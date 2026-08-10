@@ -4,10 +4,13 @@
 [ext_resource type="Shader" uid="uid://tecsl4dlwhb0" path="res://gol.gdshader" id="2_f3vdg"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_rgef4"]
-viewport_path = NodePath("VA")
+viewport_path = NodePath("PortA")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h40sm"]
 shader = ExtResource("2_f3vdg")
+shader_parameter/draw_pos = Vector2(-1000, -1000)
+shader_parameter/draw_radius = 10.0
+shader_parameter/draw_flag = 0
 
 [sub_resource type="Gradient" id="Gradient_rgef4"]
 
@@ -18,6 +21,9 @@ height = 1296
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cyb4x"]
 shader = ExtResource("2_f3vdg")
+shader_parameter/draw_pos = Vector2(-1000, -1000)
+shader_parameter/draw_radius = 10.0
+shader_parameter/draw_flag = 0
 
 [sub_resource type="Gradient" id="Gradient_f8bsh"]
 
@@ -38,12 +44,12 @@ texture = SubResource("ViewportTexture_rgef4")
 expand_mode = 2
 script = ExtResource("1_rgef4")
 
-[node name="VA" type="SubViewport" parent="." unique_id=473434240]
+[node name="PortA" type="SubViewport" parent="." unique_id=473434240]
 transparent_bg = true
 size = Vector2i(2304, 1296)
 render_target_update_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="VA" unique_id=1335283418]
+[node name="TextureRect" type="TextureRect" parent="PortA" unique_id=1335283418]
 material = SubResource("ShaderMaterial_h40sm")
 custom_minimum_size = Vector2(2304, 1296)
 offset_right = 40.0
@@ -51,12 +57,12 @@ offset_bottom = 40.0
 texture = SubResource("GradientTexture2D_f3vdg")
 expand_mode = 2
 
-[node name="VB" type="SubViewport" parent="." unique_id=2090390748]
+[node name="PortB" type="SubViewport" parent="." unique_id=2090390748]
 transparent_bg = true
 size = Vector2i(2304, 1296)
 render_target_update_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="VB" unique_id=1229312131]
+[node name="TextureRect" type="TextureRect" parent="PortB" unique_id=1229312131]
 material = SubResource("ShaderMaterial_cyb4x")
 custom_minimum_size = Vector2(2304, 1296)
 offset_right = 40.0

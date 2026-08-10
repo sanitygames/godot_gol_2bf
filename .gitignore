@@ -2,3 +2,5 @@
 .godot/
 /android/
 /web/
+*.ttf
+*.import

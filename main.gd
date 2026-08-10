@@ -1,6 +1,7 @@
 extends Node2D
 
 var zoom_fac := 0.0
+var is_erase := false
 
 
 func _on_ui_mw(v: float) -> void:
@@ -29,3 +30,15 @@ func _on_h_slider_value_changed(v: float) -> void:
 
 func _on_reset_button_pressed() -> void:
 	$GOL.reset()
+
+
+func _on_ui_draw_updated(_pos: Vector2) -> void:
+	$GOL.draw_random(2 if is_erase else 1, get_global_mouse_position(), $Camera2D.zoom.x)
+
+
+func _on_ui_draw_finished() -> void:
+	$GOL.draw_finished()
+
+
+func _on_eraser_button_toggled(toggled_on: bool) -> void:
+	is_erase = toggled_on
