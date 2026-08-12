@@ -4,9 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bgavy77ywk4qx" path="res://gol.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b0b7soamouqga" path="res://ui.tscn" id="3_h2yge"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_h2yge"]
-viewport_path = NodePath("VA")
-
 [sub_resource type="Environment" id="Environment_h2yge"]
 background_mode = 3
 tonemap_white = 16.0
@@ -22,6 +19,9 @@ adjustment_saturation = 1.31
 [node name="Main" type="Node2D" unique_id=1264777372]
 script = ExtResource("1_1bvp3")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2014632876]
+environment = SubResource("Environment_h2yge")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1183851185]
 position = Vector2(471, 311)
 limit_left = 0
@@ -32,11 +32,5 @@ limit_bottom = 648
 [node name="GOL" parent="." unique_id=1903959148 instance=ExtResource("1_ig7tw")]
 offset_right = 1152.0
 offset_bottom = 648.0
-texture = SubResource("ViewportTexture_h2yge")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2014632876]
-environment = SubResource("Environment_h2yge")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=786878877]
-
-[node name="UI" parent="CanvasLayer" unique_id=971302712 instance=ExtResource("3_h2yge")]
+[node name="UI" parent="." unique_id=971302712 instance=ExtResource("3_h2yge")]

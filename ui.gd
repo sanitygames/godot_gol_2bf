@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 
 signal nearest_button_toggled(toggled_on: bool)
 signal blur_button_toggled(toggled_on: bool)
@@ -16,8 +16,7 @@ func _on_blur_button_toggled(toggled_on: bool) -> void:
 
 
 func _on_h_slider_value_changed(value: float) -> void:
-	var v = lerp(0.0, 10.0, value)
-
+	$Panel/PanelContainer/HBoxContainer/Label.text = "ディレイ %01.02f" % [value]
 	delay_slider_value_changed.emit(value)
 
 
