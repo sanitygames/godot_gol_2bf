@@ -1,29 +1,21 @@
 shader_type canvas_item;
 
 uniform sampler2D prev_state : filter_nearest, repeat_enable;
-
-// マウス描画用パラメータ
-uniform vec2 draw_pos = vec2(-1000.0, -1000.0); // 描画位置（ピクセル座標）
-uniform float draw_radius = 10.0;                // 描画半径（ピクセル）
-uniform int draw_flag = 0;                      // 0:なし, 1:ペン(白), 2:消しゴム(黒)
+uniform vec2 draw_pos = vec2(-1000.0, -1000.0);
+uniform float draw_radius = 10.0;              
+uniform int draw_flag = 0;                      
 
 void fragment() {
     vec2 tex_size = vec2(textureSize(prev_state, 0));
     vec2 pixel_pos = UV * tex_size;
 
-    // マウスのブラシ範囲内かどうかの判定
     float dist = distance(pixel_pos, draw_pos);
-    bool is_inside_brush = (draw_flag != 0) && (dist <= draw_radius);
+    if ((draw_flag != 0) && (distance(pixel_pos, draw_pos) <= draw_radius)) {
 
-    if (is_inside_brush) {
-        // --- 1. マウス描画処理 ---
-        if (draw_flag == 1) {
-	  COLOR = vec4(UV.x, UV.y, 1.0, sin(draw_radius * 10000.0 * dot(UV,vec2(sin(TIME))))); // セル配置（白）ME
-        } else if (draw_flag == 2) {
-            COLOR = vec4(UV.x, UV.y, 1.0, 0.0); // セル消去（黒）
-        }
+      float alpha = (draw_flag == 1) ? step(abs(sin(draw_radius * 10000.0 * dot(UV, vec2(sin(TIME))))), 0.4) : 0.0;
+      COLOR = vec4(UV.x, UV.y, 1.0, alpha);
+
     } else {
-        // --- 2. 通常のライフゲーム更新ルール ---
         vec2 pixel_size = 1.0 / tex_size;
         float current_cell = texture(prev_state, UV).a;
         int is_alive = (current_cell > 0.5) ? 1 : 0;

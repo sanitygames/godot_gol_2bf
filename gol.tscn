@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://b38v75nk7uq2k" path="res://gol.gd" id="1_rgef4"]
 [ext_resource type="Shader" uid="uid://tecsl4dlwhb0" path="res://gol.gdshader" id="2_f3vdg"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rgef4"]
-viewport_path = NodePath("PortA")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h40sm"]
 shader = ExtResource("2_f3vdg")
 shader_parameter/draw_pos = Vector2(-1000, -1000)
@@ -40,7 +37,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("ViewportTexture_rgef4")
 expand_mode = 2
 script = ExtResource("1_rgef4")
 

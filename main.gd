@@ -25,7 +25,7 @@ func _on_blur_button_toggled(b: bool) -> void:
 
 func _on_h_slider_value_changed(v: float) -> void:
 	$GOL.update_interval = 10.0 ** lerp(-3.0, 0.0, v)
-	$CanvasLayer/UI.set_delay_time($GOL.update_interval)
+	# $CanvasLayer/UI.set_delay_time($GOL.update_interval)
 
 
 func _on_reset_button_pressed() -> void:
