@@ -5,6 +5,8 @@ signal blur_button_toggled(toggled_on: bool)
 signal delay_slider_value_changed(value: float)
 signal eraser_button_toggled(toggled_on: bool)
 signal reset_button_pressed
+signal ui_mouse_entered
+signal ui_mouse_exited
 
 
 func _on_nearest_button_toggled(toggled_on: bool) -> void:
@@ -26,3 +28,11 @@ func _on_eraser_button_toggled(toggled_on: bool) -> void:
 
 func _on_reset_button_pressed() -> void:
 	reset_button_pressed.emit()
+
+
+func _on_panel_mouse_exited() -> void:
+	ui_mouse_entered.emit()
+
+
+func _on_panel_mouse_entered() -> void:
+	ui_mouse_exited.emit()

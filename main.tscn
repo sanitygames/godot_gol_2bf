@@ -34,3 +34,11 @@ offset_right = 1152.0
 offset_bottom = 648.0
 
 [node name="UI" parent="." unique_id=971302712 instance=ExtResource("3_h2yge")]
+
+[connection signal="blur_button_toggled" from="UI" to="." method="_on_ui_blur_button_toggled"]
+[connection signal="delay_slider_value_changed" from="UI" to="." method="_on_ui_delay_slider_value_changed"]
+[connection signal="eraser_button_toggled" from="UI" to="." method="_on_ui_eraser_button_toggled"]
+[connection signal="nearest_button_toggled" from="UI" to="." method="_on_ui_nearest_button_toggled"]
+[connection signal="reset_button_pressed" from="UI" to="." method="_on_ui_reset_button_pressed"]
+[connection signal="ui_mouse_entered" from="UI" to="." method="_on_ui_ui_mouse_entered"]
+[connection signal="ui_mouse_exited" from="UI" to="." method="_on_ui_ui_mouse_exited"]
