@@ -47,7 +47,6 @@ render_target_update_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="PortA" unique_id=1335283418]
 material = SubResource("ShaderMaterial_h40sm")
-custom_minimum_size = Vector2(2304, 1296)
 offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("GradientTexture2D_f3vdg")
@@ -60,7 +59,6 @@ render_target_update_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="PortB" unique_id=1229312131]
 material = SubResource("ShaderMaterial_cyb4x")
-custom_minimum_size = Vector2(2304, 1296)
 offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("GradientTexture2D_h40sm")

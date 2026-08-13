@@ -1,14 +1,23 @@
 extends Node2D
 
+const WINDOW_RESOLUTION := Vector2(1152, 648)
+
+var multiplier := 2.0
 var zoom_fac := 0.0
 var is_erase := false
 var is_on_ui := false
+var update_interval := 0.1
+var time := 0.0
 
 @onready var gol := $GOL
 @onready var world_environment := $WorldEnvironment
 
 
-func _process(_delta: float) -> void:
+func _ready() -> void:
+	gol.reset(WINDOW_RESOLUTION * multiplier)
+
+
+func _process(delta: float) -> void:
 	if is_on_ui:
 		return
 	if Input.is_action_just_pressed("mw_up"):
@@ -25,6 +34,12 @@ func _process(_delta: float) -> void:
 
 	gol.zoom = $Camera2D.zoom.x
 	gol.draw_pos = get_global_mouse_position()
+
+	time += delta
+	if time < update_interval:
+		return
+	time = 0.0
+	gol.update()
 
 
 func camera_zoom(v: float) -> void:
@@ -44,7 +59,7 @@ func _on_ui_blur_button_toggled(toggled_on: bool) -> void:
 
 
 func _on_ui_delay_slider_value_changed(value: float) -> void:
-	gol.update_interval = value
+	update_interval = value
 
 
 func _on_ui_eraser_button_toggled(toggled_on: bool) -> void:
@@ -52,7 +67,7 @@ func _on_ui_eraser_button_toggled(toggled_on: bool) -> void:
 
 
 func _on_ui_reset_button_pressed() -> void:
-	gol.reset()
+	gol.reset(WINDOW_RESOLUTION * multiplier)
 
 
 func _on_ui_ui_mouse_exited() -> void:
