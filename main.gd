@@ -19,7 +19,12 @@ func _process(_delta: float) -> void:
 		$Camera2D.position = $Camera2D.get_screen_center_position()
 
 	if Input.is_action_pressed("click_left"):
-		pass
+		gol.draw_mode = 2 if is_erase else 1
+	else:
+		gol.draw_mode = 0
+
+	gol.zoom = $Camera2D.zoom.x
+	gol.draw_pos = get_global_mouse_position()
 
 
 func camera_zoom(v: float) -> void:
