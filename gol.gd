@@ -1,9 +1,6 @@
 extends TextureRect
 
 var ping_pong: bool = true
-var draw_mode := 0
-var zoom := 1.0
-var draw_pos := Vector2.INF
 
 @onready var viewport_a: SubViewport = $PortA
 @onready var viewport_b: SubViewport = $PortB
@@ -38,18 +35,18 @@ func reset(s: Vector2) -> void:
 	texture = viewport_a.get_texture()
 
 
-func update() -> void:
+func update(mode: int, pos: Vector2, radius: float) -> void:
 	if ping_pong:
-		mat_b.set_shader_parameter("draw_flag", draw_mode)
-		mat_b.set_shader_parameter("draw_radius", 100.0 / zoom)
-		mat_b.set_shader_parameter("draw_pos", draw_pos * 2.0)
+		mat_b.set_shader_parameter("draw_flag", mode)
+		mat_b.set_shader_parameter("draw_radius", radius)
+		mat_b.set_shader_parameter("draw_pos", pos)
 		mat_b.set_shader_parameter("prev_state", viewport_a.get_texture())
 		viewport_b.render_target_update_mode = SubViewport.UPDATE_ONCE
 		texture = viewport_b.get_texture()
 	else:
-		mat_a.set_shader_parameter("draw_flag", draw_mode)
-		mat_a.set_shader_parameter("draw_radius", 100.0 / zoom)
-		mat_a.set_shader_parameter("draw_pos", draw_pos * 2.0)
+		mat_a.set_shader_parameter("draw_flag", mode)
+		mat_a.set_shader_parameter("draw_radius", radius)
+		mat_a.set_shader_parameter("draw_pos", pos)
 		mat_a.set_shader_parameter("prev_state", viewport_b.get_texture())
 		viewport_a.render_target_update_mode = SubViewport.UPDATE_ONCE
 		texture = viewport_a.get_texture()

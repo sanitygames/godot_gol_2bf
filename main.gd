@@ -1,6 +1,7 @@
 extends Node2D
 
 const WINDOW_RESOLUTION := Vector2(1152, 648)
+const ZOOM_DELTA := 0.05
 
 var multiplier := 2.0
 var zoom_fac := 0.0
@@ -10,6 +11,7 @@ var update_interval := 0.1
 var time := 0.0
 
 @onready var gol := $GOL
+@onready var camera := $Camera2D
 @onready var world_environment := $WorldEnvironment
 
 
@@ -18,36 +20,36 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if is_on_ui:
-		return
-	if Input.is_action_just_pressed("mw_up"):
-		camera_zoom(0.05)
-	elif Input.is_action_just_pressed("mw_down"):
-		camera_zoom(-0.05)
-	else:
-		$Camera2D.position = $Camera2D.get_screen_center_position()
+	var draw_flag = 0
 
-	if Input.is_action_pressed("click_left"):
-		gol.draw_mode = 2 if is_erase else 1
-	else:
-		gol.draw_mode = 0
+	if !is_on_ui:
+		if Input.is_action_just_pressed("mw_up"):
+			_camera_zoom(ZOOM_DELTA)
+		elif Input.is_action_just_pressed("mw_down"):
+			_camera_zoom(-ZOOM_DELTA)
+		else:
+			camera.position = camera.get_screen_center_position()
 
-	gol.zoom = $Camera2D.zoom.x
-	gol.draw_pos = get_global_mouse_position()
+		if Input.is_action_pressed("click_left"):
+			draw_flag = 2 if is_erase else 1
 
 	time += delta
 	if time < update_interval:
 		return
 	time = 0.0
-	gol.update()
+
+	var draw_pos = get_global_mouse_position() * multiplier
+	var draw_radius = 150.0 / camera.zoom.x
+
+	gol.update(draw_flag, draw_pos, draw_radius)
 
 
-func camera_zoom(v: float) -> void:
+func _camera_zoom(v: float) -> void:
 	var prev_mouse_pos = get_global_mouse_position()
 	zoom_fac = clamp(zoom_fac + v, 0.0, 2.0)
-	$Camera2D.zoom = Vector2.ONE * 10.0 ** zoom_fac
+	camera.zoom = Vector2.ONE * 10.0 ** zoom_fac
 	var after_mouse_pos = get_global_mouse_position()
-	$Camera2D.position += (prev_mouse_pos - after_mouse_pos)
+	camera.position += (prev_mouse_pos - after_mouse_pos)
 
 
 func _on_ui_nearest_button_toggled(toggled_on: bool) -> void:
